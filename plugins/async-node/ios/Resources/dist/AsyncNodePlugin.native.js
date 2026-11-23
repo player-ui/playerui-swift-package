@@ -8084,7 +8084,7 @@ var AsyncNodePlugin = function() {
         status: "not-started"
     };
     var PLAYER_VERSION = true ? "1.4.0" : "unknown";
-    var COMMIT = true ? "f4f41dc8729c192a26b96d8d470897b1412e62a2" : "unknown";
+    var COMMIT = true ? "6bc9f8018d6547043d0a65e08aaf99d4e63a12dd" : "unknown";
     var _Player = /*#__PURE__*/ function() {
         function _Player2(config) {
             var _this = this;
