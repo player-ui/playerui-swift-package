@@ -1521,6 +1521,47 @@ var ContextPlugin = function() {
             evaluate: resolveOptions.evaluate
         }) : str;
     };
+    var isHandlerEntry = // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/handlers/isHandlerEntry.ts
+    function isHandlerEntry(value) {
+        return (typeof value === "undefined" ? "undefined" : _type_of(value)) === "object" && value !== null && "id" in value && typeof value.id === "string" && "handler" in value && typeof value.handler === "function";
+    };
+    var liftHandlers = // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/handlers/liftHandlers.ts
+    function liftHandlers(entry) {
+        var rest = _object_spread({}, entry);
+        delete rest[DATA_HANDLERS_KEY];
+        delete rest[ACTION_HANDLERS_KEY];
+        var _map = _sliced_to_array([
+            DATA_HANDLERS_KEY,
+            ACTION_HANDLERS_KEY
+        ].map(function(key) {
+            var value = entry[key];
+            if (value === void 0) {
+                return {
+                    handlers: [],
+                    invalid: 0
+                };
+            }
+            if (!Array.isArray(value)) {
+                return {
+                    handlers: [],
+                    invalid: 1
+                };
+            }
+            var handlers = value.filter(function(item) {
+                return isHandlerEntry(item);
+            });
+            return {
+                handlers: handlers,
+                invalid: value.length - handlers.length
+            };
+        }), 2), data = _map[0], action = _map[1];
+        return {
+            entry: rest,
+            dataHandlers: data.handlers,
+            actionHandlers: action.handlers,
+            invalid: data.invalid + action.invalid
+        };
+    };
     var getAssetContextPlugin = function getAssetContextPlugin(player) {
         var existing = player.findPlugin(AssetContextPluginSymbol);
         var plugin = existing !== null && existing !== void 0 ? existing : new AssetContextPlugin();
@@ -2020,6 +2061,9 @@ var ContextPlugin = function() {
     // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/index.ts
     var src_exports = {};
     __export(src_exports, {
+        ACTION_HANDLERS_KEY: function() {
+            return ACTION_HANDLERS_KEY;
+        },
         AssetContextPlugin: function() {
             return AssetContextPlugin;
         },
@@ -2032,14 +2076,29 @@ var ContextPlugin = function() {
         ContextPluginSymbol: function() {
             return ContextPluginSymbol;
         },
+        DATA_HANDLERS_KEY: function() {
+            return DATA_HANDLERS_KEY;
+        },
+        STATES_KEEPING_VIEW: function() {
+            return STATES_KEEPING_VIEW;
+        },
         StateContextPlugin: function() {
             return StateContextPlugin;
+        },
+        UnknownHandlerError: function() {
+            return UnknownHandlerError;
         },
         assetContextKey: function() {
             return assetContextKey;
         },
         assetSelfContextKey: function() {
             return assetSelfContextKey;
+        },
+        callActionHandlerContextKey: function() {
+            return callActionHandlerContextKey;
+        },
+        callDataHandlerContextKey: function() {
+            return callDataHandlerContextKey;
         },
         constant: function() {
             return constant;
@@ -2944,6 +3003,47 @@ var ContextPlugin = function() {
                 }
             },
             {
+                /**
+     * Drop every live value, as when the player is unloaded from its host.
+     * Transforms and subscriptions are kept, and subscribers are told each
+     * key's new value (`undefined`, or a transform's recomputed value). Unlike
+     * a flow ending, nothing is pushed onto the history.
+     */ key: "clear",
+                value: function clear() {
+                    var cleared = this.store.list().filter(function(entry) {
+                        return entry.hasValue || entry.hasTransform;
+                    });
+                    this.rotateStore();
+                    this.currentFlowId = void 0;
+                    var _iteratorNormalCompletion = true, _didIteratorError = false, _iteratorError = undefined;
+                    try {
+                        for(var _iterator = cleared[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true){
+                            var _step_value = _step.value, symbol = _step_value.symbol, description = _step_value.description;
+                            var key = {
+                                symbol: symbol,
+                                description: description
+                            };
+                            var value = this.store.get(key);
+                            this.lastNotified.set(symbol, value);
+                            this.notify(key, value);
+                        }
+                    } catch (err) {
+                        _didIteratorError = true;
+                        _iteratorError = err;
+                    } finally{
+                        try {
+                            if (!_iteratorNormalCompletion && _iterator.return != null) {
+                                _iterator.return();
+                            }
+                        } finally{
+                            if (_didIteratorError) {
+                                throw _iteratorError;
+                            }
+                        }
+                    }
+                }
+            },
+            {
                 key: "get",
                 value: function get(key) {
                     var raw = this.store.get(key);
@@ -3218,6 +3318,12 @@ var ContextPlugin = function() {
     }();
     _ContextPlugin.Symbol = ContextPluginSymbol;
     var ContextPlugin = _ContextPlugin;
+    var STATES_KEEPING_VIEW = [
+        "VIEW",
+        "ACTION",
+        "FLOW",
+        "END"
+    ];
     // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/state-plugin.ts
     var flowIdContextKey = defineContextKey("player.flow.id", "Identifier of the running flow");
     var flowStateContextKey = defineContextKey("player.flow.state", "Name of the current FSM state in the running flow");
@@ -3241,8 +3347,9 @@ var ContextPlugin = function() {
                     var _this = this;
                     var ctx = getContextPlugin(player);
                     var validationController;
+                    var viewActive = false;
                     var publishValidation = function() {
-                        if (!validationController) return;
+                        if (!validationController || !viewActive) return;
                         var byBinding = {};
                         var canTransition = true;
                         validationController.getBindings().forEach(function(binding) {
@@ -3335,6 +3442,14 @@ var ContextPlugin = function() {
                         };
                         ctx.set(transitionActionKey, transition);
                         flowController.hooks.flow.tap(_this.name, function(flowInstance) {
+                            flowInstance.hooks.transition.tap(_this.name, function(_from, to) {
+                                if (!STATES_KEEPING_VIEW.includes(to.value.state_type)) {
+                                    viewActive = false;
+                                    ctx.delete(viewIdContextKey);
+                                    ctx.delete(viewContextKey);
+                                    ctx.delete(validationContextKey);
+                                }
+                            });
                             var recordState = function() {
                                 var _flowInstance_currentState;
                                 var name = (_flowInstance_currentState = flowInstance.currentState) === null || _flowInstance_currentState === void 0 ? void 0 : _flowInstance_currentState.name;
@@ -3353,6 +3468,7 @@ var ContextPlugin = function() {
                     player.hooks.viewController.tap(this.name, function(viewController) {
                         viewController.hooks.view.tap(_this.name, function(view) {
                             var _view_initialView;
+                            viewActive = true;
                             var id = (_view_initialView = view.initialView) === null || _view_initialView === void 0 ? void 0 : _view_initialView.id;
                             if (id) {
                                 ctx.set(viewIdContextKey, id);
@@ -9189,8 +9305,8 @@ var ContextPlugin = function() {
         ref: Symbol("not-started"),
         status: "not-started"
     };
-    var PLAYER_VERSION = true ? "1.4.0" : "unknown";
-    var COMMIT = true ? "da5836a782a177e33364414676f943cedb96331e" : "unknown";
+    var PLAYER_VERSION = true ? "1.4.1--canary.981.43960" : "unknown";
+    var COMMIT = true ? "821c22961bc267d4ed186ee3765423b805e5c0c8" : "unknown";
     var _Player = /*#__PURE__*/ function() {
         function _Player2(config) {
             var _this = this;
@@ -9629,6 +9745,133 @@ var ContextPlugin = function() {
         version: PLAYER_VERSION,
         commit: COMMIT
     };
+    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/handlers/UnknownHandlerError.ts
+    var UnknownHandlerError = /*#__PURE__*/ function(Error1) {
+        _inherits(UnknownHandlerError, Error1);
+        function UnknownHandlerError(id) {
+            _class_call_check(this, UnknownHandlerError);
+            var _this;
+            _this = _call_super(this, UnknownHandlerError, [
+                'No handler registered for id "'.concat(id, '"')
+            ]);
+            _this.name = "UnknownHandlerError";
+            _this.id = id;
+            return _this;
+        }
+        return UnknownHandlerError;
+    }(_wrap_native_super(Error));
+    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/handlers/HandlerRegistry.ts
+    var HandlerRegistry = /*#__PURE__*/ function() {
+        function HandlerRegistry() {
+            _class_call_check(this, HandlerRegistry);
+            this.byId = /* @__PURE__ */ new Map();
+            this.idsByOwner = /* @__PURE__ */ new Map();
+        }
+        _create_class(HandlerRegistry, [
+            {
+                /** Replace everything `owner` registered before with `entries`. */ key: "register",
+                value: function register(owner, entries) {
+                    this.release(owner);
+                    var ids = /* @__PURE__ */ new Set();
+                    var _iteratorNormalCompletion = true, _didIteratorError = false, _iteratorError = undefined;
+                    try {
+                        for(var _iterator = entries[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true){
+                            var _step_value = _step.value, id = _step_value.id, handler = _step_value.handler;
+                            var previous = this.byId.get(id);
+                            if (previous && previous.owner !== owner) {
+                                this.dropId(previous.owner, id);
+                            }
+                            this.byId.set(id, {
+                                owner: owner,
+                                handler: handler
+                            });
+                            ids.add(id);
+                        }
+                    } catch (err) {
+                        _didIteratorError = true;
+                        _iteratorError = err;
+                    } finally{
+                        try {
+                            if (!_iteratorNormalCompletion && _iterator.return != null) {
+                                _iterator.return();
+                            }
+                        } finally{
+                            if (_didIteratorError) {
+                                throw _iteratorError;
+                            }
+                        }
+                    }
+                    if (ids.size > 0) {
+                        this.idsByOwner.set(owner, ids);
+                    }
+                }
+            },
+            {
+                /** Remove the ids `owner` still holds. */ key: "release",
+                value: function release(owner) {
+                    var _this_idsByOwner_get;
+                    var _iteratorNormalCompletion = true, _didIteratorError = false, _iteratorError = undefined;
+                    try {
+                        for(var _iterator = ((_this_idsByOwner_get = this.idsByOwner.get(owner)) !== null && _this_idsByOwner_get !== void 0 ? _this_idsByOwner_get : [])[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true){
+                            var id = _step.value;
+                            var _this_byId_get;
+                            if (((_this_byId_get = this.byId.get(id)) === null || _this_byId_get === void 0 ? void 0 : _this_byId_get.owner) === owner) {
+                                this.byId.delete(id);
+                            }
+                        }
+                    } catch (err) {
+                        _didIteratorError = true;
+                        _iteratorError = err;
+                    } finally{
+                        try {
+                            if (!_iteratorNormalCompletion && _iterator.return != null) {
+                                _iterator.return();
+                            }
+                        } finally{
+                            if (_didIteratorError) {
+                                throw _iteratorError;
+                            }
+                        }
+                    }
+                    this.idsByOwner.delete(owner);
+                }
+            },
+            {
+                /** Forget that `owner` holds `id`, dropping the owner's set once empty. */ key: "dropId",
+                value: function dropId(owner, id) {
+                    var ids = this.idsByOwner.get(owner);
+                    ids === null || ids === void 0 ? void 0 : ids.delete(id);
+                    if ((ids === null || ids === void 0 ? void 0 : ids.size) === 0) {
+                        this.idsByOwner.delete(owner);
+                    }
+                }
+            },
+            {
+                /** Remove every handler from every owner. */ key: "clear",
+                value: function clear() {
+                    this.byId.clear();
+                    this.idsByOwner.clear();
+                }
+            },
+            {
+                /** Get the handler for `id`, or throw `UnknownHandlerError`. */ key: "require",
+                value: function require(id) {
+                    var registration = this.byId.get(id);
+                    if (!registration) {
+                        throw new UnknownHandlerError(id);
+                    }
+                    return registration.handler;
+                }
+            }
+        ]);
+        return HandlerRegistry;
+    }();
+    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/handlers/keys.ts
+    var callDataHandlerContextKey = defineContextKey("player.handlers.callData", "Call a data handler by id");
+    var callActionHandlerContextKey = defineContextKey("player.handlers.callAction", "Call an action handler by id");
+    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/handlers/keywords.ts
+    var DATA_HANDLERS_KEY = "$dataHandlers";
+    var ACTION_HANDLERS_KEY = "$actionHandlers";
     // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/asset-plugin.ts
     var assetContextKey = function(id) {
         return defineContextKey("player.asset.".concat(id), "Context for asset ".concat(id));
@@ -9646,12 +9889,6 @@ var ContextPlugin = function() {
     var isAssetWrapper2 = function(value) {
         return value !== null && (typeof value === "undefined" ? "undefined" : _type_of(value)) === "object" && isAsset2(value.asset);
     };
-    var STATES_KEEPING_VIEW = [
-        "VIEW",
-        "ACTION",
-        "FLOW",
-        "END"
-    ];
     var isEmpty = function(value) {
         return Object.keys(value).length === 0;
     };
@@ -9812,6 +10049,26 @@ var ContextPlugin = function() {
                             return _this.getDescriptor(asset) !== void 0;
                         }
                     };
+                    var dataHandlers = new HandlerRegistry();
+                    var actionHandlers = new HandlerRegistry();
+                    var callDataHandler = function(id, value) {
+                        return dataHandlers.require(id)(value);
+                    };
+                    var callActionHandler = function(id) {
+                        return actionHandlers.require(id)();
+                    };
+                    ctx.registerTransform(callDataHandlerContextKey, {
+                        sources: [],
+                        compute: function() {
+                            return callDataHandler;
+                        }
+                    });
+                    ctx.registerTransform(callActionHandlerContextKey, {
+                        sources: [],
+                        compute: function() {
+                            return callActionHandler;
+                        }
+                    });
                     var assetIds = [];
                     var collatedBy = /* @__PURE__ */ new Map();
                     var published = /* @__PURE__ */ new Map();
@@ -9832,6 +10089,8 @@ var ContextPlugin = function() {
                     };
                     var clearAsset = function(id) {
                         published.delete(id);
+                        dataHandlers.release(id);
+                        actionHandlers.release(id);
                         collatedBy.delete(id);
                         collatedBy.forEach(function(parentId, childId) {
                             if (parentId === id) {
@@ -9888,6 +10147,8 @@ var ContextPlugin = function() {
                         lastSynced = void 0;
                         lastResolved.clear();
                         collatedBy.clear();
+                        dataHandlers.clear();
+                        actionHandlers.clear();
                         ctx.set(collatedAssetIdsContextKey, []);
                         publishAssetIds([]);
                     };
@@ -10073,7 +10334,13 @@ var ContextPlugin = function() {
                     };
                     var publishAsset = function(asset, descriptor) {
                         var _descriptor_collate;
-                        var entry = toAssetContext(descriptor, asset, nestedOptions);
+                        var lifted = liftHandlers(toAssetContext(descriptor, asset, nestedOptions));
+                        var entry = lifted.entry;
+                        dataHandlers.register(asset.id, lifted.dataHandlers);
+                        actionHandlers.register(asset.id, lifted.actionHandlers);
+                        if (lifted.invalid > 0) {
+                            player.logger.warn('Asset "'.concat(asset.id, '" has ').concat(lifted.invalid, " malformed handler value(s); ignored"));
+                        }
                         var collates = Boolean((_descriptor_collate = descriptor.collate) === null || _descriptor_collate === void 0 ? void 0 : _descriptor_collate.length);
                         if (collates) {
                             publishCollatedAsset(asset, descriptor, entry);
@@ -10101,6 +10368,10 @@ var ContextPlugin = function() {
                                 resolver.hooks.afterUpdate.tap(_this.name, syncView);
                             });
                         });
+                    });
+                    player.hooks.onEnd.tap(this.name, function() {
+                        dataHandlers.clear();
+                        actionHandlers.clear();
                     });
                     player.hooks.flowController.tap(this.name, function(flowController) {
                         flowController.hooks.flow.tap(_this.name, function(flow) {
