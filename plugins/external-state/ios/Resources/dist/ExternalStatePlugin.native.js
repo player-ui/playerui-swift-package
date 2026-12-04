@@ -7862,7 +7862,7 @@ var ExternalStatePlugin = function() {
         status: "not-started"
     };
     var PLAYER_VERSION = true ? "1.4.0" : "unknown";
-    var COMMIT = true ? "da5836a782a177e33364414676f943cedb96331e" : "unknown";
+    var COMMIT = true ? "6a459f2047417ae46f14b793287618a223b799af" : "unknown";
     var _Player = /*#__PURE__*/ function() {
         function _Player2(config) {
             var _this = this;
