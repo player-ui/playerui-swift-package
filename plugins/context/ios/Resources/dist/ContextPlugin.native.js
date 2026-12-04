@@ -412,6 +412,14 @@ var ContextPlugin = function() {
         }
         return plugin;
     };
+    var getStateContextPlugin = function getStateContextPlugin(player) {
+        var existing = player.findPlugin(StateContextPluginSymbol);
+        var plugin = existing !== null && existing !== void 0 ? existing : new StateContextPlugin();
+        if (!existing) {
+            player.registerPlugin(plugin);
+        }
+        return plugin;
+    };
     var dlv_es_default = // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/dlv@1.1.3/node_modules/dlv/dist/dlv.es.js
     function dlv_es_default(t2, e, l, n, r) {
         for(e = e.split ? e.split(".") : e, n = 0; n < e.length; n++)t2 = t2 ? t2[e[n]] : r;
@@ -2032,8 +2040,14 @@ var ContextPlugin = function() {
         ContextPluginSymbol: function() {
             return ContextPluginSymbol;
         },
+        STATES_KEEPING_VIEW: function() {
+            return STATES_KEEPING_VIEW;
+        },
         StateContextPlugin: function() {
             return StateContextPlugin;
+        },
+        StateContextPluginSymbol: function() {
+            return StateContextPluginSymbol;
         },
         assetContextKey: function() {
             return assetContextKey;
@@ -2073,6 +2087,9 @@ var ContextPlugin = function() {
         },
         getPath: function() {
             return getPath;
+        },
+        getStateContextPlugin: function() {
+            return getStateContextPlugin;
         },
         nameOfContextKey: function() {
             return nameOfContextKey;
@@ -2855,6 +2872,7 @@ var ContextPlugin = function() {
     // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/symbols.ts
     var ContextPluginSymbol = Symbol.for("ContextPlugin");
     var AssetContextPluginSymbol = Symbol.for("AssetContextPlugin");
+    var StateContextPluginSymbol = Symbol.for("StateContextPlugin");
     // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/plugin.ts
     var subscriptionCounter = 0;
     var _ContextPlugin = /*#__PURE__*/ function() {
@@ -2940,6 +2958,47 @@ var ContextPlugin = function() {
                     this.transforms.delete(key.symbol);
                     if (existed) {
                         this.notifyIfChanged(key, void 0);
+                    }
+                }
+            },
+            {
+                /**
+     * Drop every live value, as when the player is unloaded from its host.
+     * Transforms and subscriptions are kept, and subscribers are told each
+     * key's new value (`undefined`, or a transform's recomputed value). Unlike
+     * a flow ending, nothing is pushed onto the history.
+     */ key: "clear",
+                value: function clear() {
+                    var cleared = this.store.list().filter(function(entry) {
+                        return entry.hasValue || entry.hasTransform;
+                    });
+                    this.rotateStore();
+                    this.currentFlowId = void 0;
+                    var _iteratorNormalCompletion = true, _didIteratorError = false, _iteratorError = undefined;
+                    try {
+                        for(var _iterator = cleared[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true){
+                            var _step_value = _step.value, symbol = _step_value.symbol, description = _step_value.description;
+                            var key = {
+                                symbol: symbol,
+                                description: description
+                            };
+                            var value = this.store.get(key);
+                            this.lastNotified.set(symbol, value);
+                            this.notify(key, value);
+                        }
+                    } catch (err) {
+                        _didIteratorError = true;
+                        _iteratorError = err;
+                    } finally{
+                        try {
+                            if (!_iteratorNormalCompletion && _iterator.return != null) {
+                                _iterator.return();
+                            }
+                        } finally{
+                            if (_didIteratorError) {
+                                throw _iteratorError;
+                            }
+                        }
                     }
                 }
             },
@@ -3218,6 +3277,12 @@ var ContextPlugin = function() {
     }();
     _ContextPlugin.Symbol = ContextPluginSymbol;
     var ContextPlugin = _ContextPlugin;
+    var STATES_KEEPING_VIEW = [
+        "VIEW",
+        "ACTION",
+        "FLOW",
+        "END"
+    ];
     // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/state-plugin.ts
     var flowIdContextKey = defineContextKey("player.flow.id", "Identifier of the running flow");
     var flowStateContextKey = defineContextKey("player.flow.state", "Name of the current FSM state in the running flow");
@@ -3229,20 +3294,26 @@ var ContextPlugin = function() {
     var setDataActionKey = defineContextKey("player.data.set", "Set a value in the Player data model at the given binding");
     var transitionActionKey = defineContextKey("player.flow.transition", "Transition the current flow using the given transition value");
     var playerStateContextKey = defineContextKey("player.state", "Aggregated snapshot of every Player runtime context entry");
-    var StateContextPlugin = /*#__PURE__*/ function() {
-        function StateContextPlugin() {
-            _class_call_check(this, StateContextPlugin);
+    var _StateContextPlugin = /*#__PURE__*/ function() {
+        function _StateContextPlugin() {
+            _class_call_check(this, _StateContextPlugin);
             this.name = "state-context";
+            this.symbol = _StateContextPlugin.Symbol;
         }
-        _create_class(StateContextPlugin, [
+        _create_class(_StateContextPlugin, [
             {
                 key: "apply",
                 value: function apply(player) {
                     var _this = this;
+                    var existing = player.findPlugin(StateContextPluginSymbol);
+                    if (existing !== void 0 && existing !== this) {
+                        return;
+                    }
                     var ctx = getContextPlugin(player);
                     var validationController;
+                    var viewActive = false;
                     var publishValidation = function() {
-                        if (!validationController) return;
+                        if (!validationController || !viewActive) return;
                         var byBinding = {};
                         var canTransition = true;
                         validationController.getBindings().forEach(function(binding) {
@@ -3335,6 +3406,14 @@ var ContextPlugin = function() {
                         };
                         ctx.set(transitionActionKey, transition);
                         flowController.hooks.flow.tap(_this.name, function(flowInstance) {
+                            flowInstance.hooks.transition.tap(_this.name, function(_from, to) {
+                                if (!STATES_KEEPING_VIEW.includes(to.value.state_type)) {
+                                    viewActive = false;
+                                    ctx.delete(viewIdContextKey);
+                                    ctx.delete(viewContextKey);
+                                    ctx.delete(validationContextKey);
+                                }
+                            });
                             var recordState = function() {
                                 var _flowInstance_currentState;
                                 var name = (_flowInstance_currentState = flowInstance.currentState) === null || _flowInstance_currentState === void 0 ? void 0 : _flowInstance_currentState.name;
@@ -3353,6 +3432,7 @@ var ContextPlugin = function() {
                     player.hooks.viewController.tap(this.name, function(viewController) {
                         viewController.hooks.view.tap(_this.name, function(view) {
                             var _view_initialView;
+                            viewActive = true;
                             var id = (_view_initialView = view.initialView) === null || _view_initialView === void 0 ? void 0 : _view_initialView.id;
                             if (id) {
                                 ctx.set(viewIdContextKey, id);
@@ -3386,8 +3466,10 @@ var ContextPlugin = function() {
                 }
             }
         ]);
-        return StateContextPlugin;
+        return _StateContextPlugin;
     }();
+    _StateContextPlugin.Symbol = StateContextPluginSymbol;
+    var StateContextPlugin = _StateContextPlugin;
     // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/asset-descriptor.ts
     var defineAssetContext = function(descriptor) {
         return descriptor;
@@ -9189,8 +9271,8 @@ var ContextPlugin = function() {
         ref: Symbol("not-started"),
         status: "not-started"
     };
-    var PLAYER_VERSION = true ? "1.4.0" : "unknown";
-    var COMMIT = true ? "da5836a782a177e33364414676f943cedb96331e" : "unknown";
+    var PLAYER_VERSION = true ? "1.4.1--canary.982.43984" : "unknown";
+    var COMMIT = true ? "a15793d94f86c6d36db972eb0fc00dbb01a03949" : "unknown";
     var _Player = /*#__PURE__*/ function() {
         function _Player2(config) {
             var _this = this;
@@ -9646,12 +9728,6 @@ var ContextPlugin = function() {
     var isAssetWrapper2 = function(value) {
         return value !== null && (typeof value === "undefined" ? "undefined" : _type_of(value)) === "object" && isAsset2(value.asset);
     };
-    var STATES_KEEPING_VIEW = [
-        "VIEW",
-        "ACTION",
-        "FLOW",
-        "END"
-    ];
     var isEmpty = function(value) {
         return Object.keys(value).length === 0;
     };

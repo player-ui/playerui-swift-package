@@ -7933,8 +7933,8 @@ var BeaconPlugin = function() {
         ref: Symbol("not-started"),
         status: "not-started"
     };
-    var PLAYER_VERSION = true ? "1.4.0" : "unknown";
-    var COMMIT = true ? "da5836a782a177e33364414676f943cedb96331e" : "unknown";
+    var PLAYER_VERSION = true ? "1.4.1--canary.982.43984" : "unknown";
+    var COMMIT = true ? "a15793d94f86c6d36db972eb0fc00dbb01a03949" : "unknown";
     var _Player = /*#__PURE__*/ function() {
         function _Player2(config) {
             var _this = this;
