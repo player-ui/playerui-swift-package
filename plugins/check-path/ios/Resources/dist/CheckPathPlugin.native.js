@@ -7886,8 +7886,8 @@ var CheckPathPlugin = function() {
         ref: Symbol("not-started"),
         status: "not-started"
     };
-    var PLAYER_VERSION = true ? "1.4.0" : "unknown";
-    var COMMIT = true ? "95ec2dff6952eeca2be468c9b2f95025bd0e4b92" : "unknown";
+    var PLAYER_VERSION = true ? "1.5.0" : "unknown";
+    var COMMIT = true ? "314223cbe72b3da620a95c09a633e53dcb5f1bf9" : "unknown";
     var _Player = /*#__PURE__*/ function() {
         function _Player2(config) {
             var _this = this;
