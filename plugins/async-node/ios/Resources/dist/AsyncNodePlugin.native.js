@@ -7411,7 +7411,7 @@ var AsyncNodePlugin = function() {
                             }
                             return void 0;
                         };
-                        if (node && (node.type === "view" || node.type === "asset") && Array.isArray(node.children)) {
+                        if (node && (node.type === "view" || node.type === "asset" || node.type === "value") && Array.isArray(node.children)) {
                             node.children = node.children.sort(function(a, b) {
                                 var aPath = a.path.join();
                                 var bPath = b.path.join();
@@ -8083,8 +8083,8 @@ var AsyncNodePlugin = function() {
         ref: Symbol("not-started"),
         status: "not-started"
     };
-    var PLAYER_VERSION = true ? "1.5.0" : "unknown";
-    var COMMIT = true ? "314223cbe72b3da620a95c09a633e53dcb5f1bf9" : "unknown";
+    var PLAYER_VERSION = true ? "1.5.1--canary.993.44427" : "unknown";
+    var COMMIT = true ? "f9c6063028012f1d2afb979bba604ef9dc926d76" : "unknown";
     var _Player = /*#__PURE__*/ function() {
         function _Player2(config) {
             var _this = this;
