@@ -8516,8 +8516,8 @@ var Player = function() {
         status: "not-started"
     };
     // ../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/core/player/src/player.ts
-    var PLAYER_VERSION = true ? "1.5.0" : "unknown";
-    var COMMIT = true ? "2bb0f9a2bc6e9fa636d0236239ac282afe795068" : "unknown";
+    var PLAYER_VERSION = true ? "1.5.1--canary.993.44581" : "unknown";
+    var COMMIT = true ? "a914914eaa04ccb237c45681d521680d5b520228" : "unknown";
     var _Player = /*#__PURE__*/ function() {
         function _Player(config) {
             var _this = this;
