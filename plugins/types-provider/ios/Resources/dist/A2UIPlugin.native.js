@@ -8634,8 +8634,8 @@ var A2UIPlugin = function() {
         ref: Symbol("not-started"),
         status: "not-started"
     };
-    var PLAYER_VERSION = true ? "1.5.0" : "unknown";
-    var COMMIT = true ? "2bb0f9a2bc6e9fa636d0236239ac282afe795068" : "unknown";
+    var PLAYER_VERSION = true ? "1.5.1-next.1" : "unknown";
+    var COMMIT = true ? "ae25fb89ef10a085fb046e25390216313d9a3c1c" : "unknown";
     var _Player = /*#__PURE__*/ function() {
         function _Player2(config) {
             var _this = this;

@@ -2140,11 +2140,17 @@ var ContextPlugin = function() {
         getContextPlugin: function() {
             return getContextPlugin;
         },
+        getDataActionKey: function() {
+            return getDataActionKey;
+        },
         getPath: function() {
             return getPath;
         },
         getStateContextPlugin: function() {
             return getStateContextPlugin;
+        },
+        getValidationActionKey: function() {
+            return getValidationActionKey;
         },
         nameOfContextKey: function() {
             return nameOfContextKey;
@@ -3338,6 +3344,32 @@ var ContextPlugin = function() {
         "FLOW",
         "END"
     ];
+    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/createGetDataAction.ts
+    var createGetDataAction = function(dataController) {
+        return function(binding, options) {
+            return dataController.get(binding, options);
+        };
+    };
+    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/toContextValidation.ts
+    var toContextValidation = function(validation) {
+        return {
+            severity: validation.severity,
+            message: validation.message,
+            displayTarget: validation.displayTarget,
+            blocking: validation.blocking
+        };
+    };
+    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/createGetValidationAction.ts
+    var createGetValidationAction = function(validationController, parser) {
+        return function(binding) {
+            var _validationController_getValidationForBinding;
+            var _validationController_getValidationForBinding_getAll;
+            var all = (_validationController_getValidationForBinding_getAll = (_validationController_getValidationForBinding = validationController.getValidationForBinding(parser.parse(binding, {
+                readOnly: true
+            }))) === null || _validationController_getValidationForBinding === void 0 ? void 0 : _validationController_getValidationForBinding.getAll()) !== null && _validationController_getValidationForBinding_getAll !== void 0 ? _validationController_getValidationForBinding_getAll : [];
+            return all.map(toContextValidation);
+        };
+    };
     // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/state-plugin.ts
     var flowIdContextKey = defineContextKey("player.flow.id", "Identifier of the running flow");
     var flowStateContextKey = defineContextKey("player.flow.state", "Name of the current FSM state in the running flow");
@@ -3347,6 +3379,8 @@ var ContextPlugin = function() {
     var playerStatusContextKey = defineContextKey("player.status", "Player flow status: not-started, in-progress, completed, or error");
     var validationContextKey = defineContextKey("player.validation", "Validation state for the running view, keyed by binding");
     var setDataActionKey = defineContextKey("player.data.set", "Set a value in the Player data model at the given binding");
+    var getDataActionKey = defineContextKey("player.data.get", "Read a value from the Player data model at the given binding");
+    var getValidationActionKey = defineContextKey("player.validation.get", "Get the active validations for the given binding");
     var transitionActionKey = defineContextKey("player.flow.transition", "Transition the current flow using the given transition value");
     var playerStateContextKey = defineContextKey("player.state", "Aggregated snapshot of every Player runtime context entry");
     var _StateContextPlugin = /*#__PURE__*/ function() {
@@ -3367,6 +3401,7 @@ var ContextPlugin = function() {
                     var ctx = getContextPlugin(player);
                     var validationController;
                     var viewActive = false;
+                    var bindingParser;
                     var publishValidation = function() {
                         if (!validationController || !viewActive) return;
                         var byBinding = {};
@@ -3376,14 +3411,7 @@ var ContextPlugin = function() {
                             var _validationController_getValidationForBinding_getAll;
                             var all = (_validationController_getValidationForBinding_getAll = (_validationController_getValidationForBinding = validationController.getValidationForBinding(binding)) === null || _validationController_getValidationForBinding === void 0 ? void 0 : _validationController_getValidationForBinding.getAll()) !== null && _validationController_getValidationForBinding_getAll !== void 0 ? _validationController_getValidationForBinding_getAll : [];
                             if (all.length === 0) return;
-                            byBinding[binding.asString()] = all.map(function(v) {
-                                return {
-                                    severity: v.severity,
-                                    message: v.message,
-                                    displayTarget: v.displayTarget,
-                                    blocking: v.blocking
-                                };
-                            });
+                            byBinding[binding.asString()] = all.map(toContextValidation);
                             if (all.some(function(v) {
                                 return v.blocking;
                             })) {
@@ -3403,6 +3431,8 @@ var ContextPlugin = function() {
                     ctx.register(playerStatusContextKey);
                     ctx.register(validationContextKey);
                     ctx.register(setDataActionKey);
+                    ctx.register(getDataActionKey);
+                    ctx.register(getValidationActionKey);
                     ctx.register(transitionActionKey);
                     ctx.set(playerStatusContextKey, player.getState().status);
                     ctx.registerTransform(playerStateContextKey, {
@@ -3415,6 +3445,8 @@ var ContextPlugin = function() {
                             playerStatusContextKey,
                             validationContextKey,
                             setDataActionKey,
+                            getDataActionKey,
+                            getValidationActionKey,
                             transitionActionKey
                         ],
                         compute: function(read) {
@@ -3425,6 +3457,9 @@ var ContextPlugin = function() {
                             var viewResolved = read(viewContextKey);
                             var dataModel = read(dataContextKey);
                             var setData = read(setDataActionKey);
+                            var getData = read(getDataActionKey);
+                            var getValidation = read(getValidationActionKey);
+                            var validation = read(validationContextKey);
                             var _read;
                             return {
                                 // Always present — seeded eagerly above and kept live by the
@@ -3439,11 +3474,14 @@ var ContextPlugin = function() {
                                     id: viewId,
                                     resolved: viewResolved
                                 } : void 0,
-                                data: dataModel !== void 0 || setData !== void 0 ? {
+                                data: dataModel !== void 0 || setData !== void 0 || getData !== void 0 ? {
                                     model: dataModel,
-                                    set: setData
+                                    set: setData,
+                                    get: getData
                                 } : void 0,
-                                validation: read(validationContextKey)
+                                validation: validation ? _object_spread_props(_object_spread({}, validation), {
+                                    get: getValidation
+                                }) : void 0
                             };
                         }
                     });
@@ -3480,8 +3518,14 @@ var ContextPlugin = function() {
                             flowInstance.hooks.afterTransition.tap(_this.name, recordState);
                         });
                     });
+                    player.hooks.bindingParser.tap(this.name, function(parser) {
+                        bindingParser = parser;
+                    });
                     player.hooks.validationController.tap(this.name, function(vc) {
                         validationController = vc;
+                        if (bindingParser) {
+                            ctx.set(getValidationActionKey, createGetValidationAction(vc, bindingParser));
+                        }
                         publishValidation();
                     });
                     player.hooks.viewController.tap(this.name, function(viewController) {
@@ -3511,6 +3555,7 @@ var ContextPlugin = function() {
                             ]);
                         };
                         ctx.set(setDataActionKey, setData);
+                        ctx.set(getDataActionKey, createGetDataAction(dataController));
                         var publish = function() {
                             ctx.set(dataContextKey, dataController.serialize());
                             publishValidation();
@@ -9326,8 +9371,8 @@ var ContextPlugin = function() {
         ref: Symbol("not-started"),
         status: "not-started"
     };
-    var PLAYER_VERSION = true ? "1.5.0" : "unknown";
-    var COMMIT = true ? "2bb0f9a2bc6e9fa636d0236239ac282afe795068" : "unknown";
+    var PLAYER_VERSION = true ? "1.5.1-next.1" : "unknown";
+    var COMMIT = true ? "ae25fb89ef10a085fb046e25390216313d9a3c1c" : "unknown";
     var _Player = /*#__PURE__*/ function() {
         function _Player2(config) {
             var _this = this;
