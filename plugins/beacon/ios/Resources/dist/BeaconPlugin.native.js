@@ -7934,7 +7934,7 @@ var BeaconPlugin = function() {
         status: "not-started"
     };
     var PLAYER_VERSION = true ? "1.6.0" : "unknown";
-    var COMMIT = true ? "6d749059daba8f094851ef2b4f5e82ee67b92b61" : "unknown";
+    var COMMIT = true ? "c8fb2ff233c5cadbcaa2a4611490b072a7131d90" : "unknown";
     var _Player = /*#__PURE__*/ function() {
         function _Player2(config) {
             var _this = this;
