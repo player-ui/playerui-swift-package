@@ -386,7 +386,7 @@ function _ts_generator(thisArg, body) {
     }
 }
 var A2UIPlugin = function() {
-    var equalToOrIn = // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/tapable-ts@0.2.4/node_modules/tapable-ts/dist/hooks.mjs
+    var equalToOrIn = // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/tapable-ts@0.2.4/node_modules/tapable-ts/dist/hooks.mjs
     function equalToOrIn(value, check) {
         if (Array.isArray(check)) {
             return check.includes(value);
@@ -403,7 +403,7 @@ var A2UIPlugin = function() {
         }
         return (_tap = tap).callback.apply(_tap, _to_consumable_array(args));
     };
-    var dlv_es_default = // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/dlv@1.1.3/node_modules/dlv/dist/dlv.es.js
+    var dlv_es_default = // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/dlv@1.1.3/node_modules/dlv/dist/dlv.es.js
     function dlv_es_default(t2, e, l, n, r) {
         for(e = e.split ? e.split(".") : e, n = 0; n < e.length; n++)t2 = t2 ? t2[e[n]] : r;
         return t2 === r ? l : t2;
@@ -1512,7 +1512,7 @@ var A2UIPlugin = function() {
             evaluate: resolveOptions.evaluate
         }) : str;
     };
-    var composeTransforms = // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+asset-transform-plugin@0.0.0/node_modules/@player-ui/asset-transform-plugin/dist/index.mjs
+    var composeTransforms = // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+asset-transform-plugin@0.0.0/node_modules/@player-ui/asset-transform-plugin/dist/index.mjs
     function composeTransforms() {
         for(var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++){
             args[_key] = arguments[_key];
@@ -1600,7 +1600,7 @@ var A2UIPlugin = function() {
         });
         return registry;
     };
-    var checkRequired = // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/expressions/validation.ts
+    var checkRequired = // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/expressions/validation.ts
     function checkRequired(value) {
         if (value === null || value === void 0) return false;
         if (typeof value === "string") return value.length > 0;
@@ -2147,9 +2147,9 @@ var A2UIPlugin = function() {
             value: true
         }), mod);
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/ts-nested-error@1.2.1/node_modules/ts-nested-error/build/nested-error.js
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/ts-nested-error@1.2.1/node_modules/ts-nested-error/build/nested-error.js
     var require_nested_error = __commonJS({
-        "../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/ts-nested-error@1.2.1/node_modules/ts-nested-error/build/nested-error.js": function(exports) {
+        "../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/ts-nested-error@1.2.1/node_modules/ts-nested-error/build/nested-error.js": function(exports) {
             "use strict";
             Object.defineProperty(exports, "__esModule", {
                 value: true
@@ -2251,9 +2251,9 @@ var A2UIPlugin = function() {
             exports.toError = toError;
         }
     });
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/timm@1.7.1/node_modules/timm/lib/timm.js
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/timm@1.7.1/node_modules/timm/lib/timm.js
     var require_timm = __commonJS({
-        "../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/timm@1.7.1/node_modules/timm/lib/timm.js": function(exports) {
+        "../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/timm@1.7.1/node_modules/timm/lib/timm.js": function(exports) {
             "use strict";
             Object.defineProperty(exports, "__esModule", {
                 value: true
@@ -2541,9 +2541,9 @@ var A2UIPlugin = function() {
             exports.default = _default;
         }
     });
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/p-defer@3.0.0/node_modules/p-defer/index.js
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/p-defer@3.0.0/node_modules/p-defer/index.js
     var require_p_defer = __commonJS({
-        "../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/p-defer@3.0.0/node_modules/p-defer/index.js": function(exports, module) {
+        "../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/p-defer@3.0.0/node_modules/p-defer/index.js": function(exports, module) {
             "use strict";
             var pDefer = function() {
                 var deferred2 = {};
@@ -2556,9 +2556,9 @@ var A2UIPlugin = function() {
             module.exports = pDefer;
         }
     });
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/queue-microtask@1.2.3/node_modules/queue-microtask/index.js
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/queue-microtask@1.2.3/node_modules/queue-microtask/index.js
     var require_queue_microtask = __commonJS({
-        "../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/queue-microtask@1.2.3/node_modules/queue-microtask/index.js": function(exports, module) {
+        "../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/queue-microtask@1.2.3/node_modules/queue-microtask/index.js": function(exports, module) {
             "use strict";
             var promise;
             module.exports = typeof queueMicrotask === "function" ? queueMicrotask.bind(typeof window !== "undefined" ? window : global) : function(cb) {
@@ -2570,7 +2570,7 @@ var A2UIPlugin = function() {
             };
         }
     });
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/index.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/index.ts
     var src_exports = {};
     __export(src_exports, {
         A2UIContentPlugin: function() {
@@ -3061,16 +3061,16 @@ var A2UIPlugin = function() {
         ]);
         return AsyncSeriesBailHook;
     }(Hook);
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+player@0.0.0/node_modules/@player-ui/player/dist/index.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+player@0.0.0/node_modules/@player-ui/player/dist/index.mjs
     var import_ts_nested_error = __toESM(require_nested_error(), 1);
     var import_ts_nested_error2 = __toESM(require_nested_error(), 1);
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+player@0.0.0/node_modules/@player-ui/player/dist/index.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+player@0.0.0/node_modules/@player-ui/player/dist/index.mjs
     var import_timm = __toESM(require_timm(), 1);
     var import_ts_nested_error3 = __toESM(require_nested_error(), 1);
     var import_timm2 = __toESM(require_timm(), 1);
     var import_timm3 = __toESM(require_timm(), 1);
     var import_timm4 = __toESM(require_timm(), 1);
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/dequal@2.0.3/node_modules/dequal/dist/index.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/dequal@2.0.3/node_modules/dequal/dist/index.mjs
     var has = Object.prototype.hasOwnProperty;
     function dequal(foo, bar) {
         var ctor, len, tmp;
@@ -3174,12 +3174,12 @@ var A2UIPlugin = function() {
         }
         return foo !== foo && bar !== bar;
     }
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+player@0.0.0/node_modules/@player-ui/player/dist/index.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+player@0.0.0/node_modules/@player-ui/player/dist/index.mjs
     var import_timm5 = __toESM(require_timm(), 1);
     var import_p_defer = __toESM(require_p_defer(), 1);
     var import_timm6 = __toESM(require_timm(), 1);
     var import_queue_microtask = __toESM(require_queue_microtask(), 1);
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/fast-sort@3.4.1/node_modules/fast-sort/dist/sort.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/fast-sort@3.4.1/node_modules/fast-sort/dist/sort.mjs
     var castComparer = function castComparer(comparer) {
         return function(a, b, order) {
             return comparer(a, b, order) * order;
@@ -3275,7 +3275,7 @@ var A2UIPlugin = function() {
         comparer: defaultComparer,
         inPlaceSorting: true
     });
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+partial-match-registry@0.0.0/node_modules/@player-ui/partial-match-registry/dist/index.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+partial-match-registry@0.0.0/node_modules/@player-ui/partial-match-registry/dist/index.mjs
     function traverseObj(object) {
         var path = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : [], pairs = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : /* @__PURE__ */ new Map();
         var _iteratorNormalCompletion = true, _didIteratorError = false, _iteratorError = undefined;
@@ -3427,7 +3427,7 @@ var A2UIPlugin = function() {
         ]);
         return Registry;
     }();
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+player@0.0.0/node_modules/@player-ui/player/dist/index.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+player@0.0.0/node_modules/@player-ui/player/dist/index.mjs
     var import_timm7 = __toESM(require_timm(), 1);
     var import_timm8 = __toESM(require_timm(), 1);
     var import_timm9 = __toESM(require_timm(), 1);
@@ -8634,8 +8634,8 @@ var A2UIPlugin = function() {
         ref: Symbol("not-started"),
         status: "not-started"
     };
-    var PLAYER_VERSION = true ? "1.6.0" : "unknown";
-    var COMMIT = true ? "c8fb2ff233c5cadbcaa2a4611490b072a7131d90" : "unknown";
+    var PLAYER_VERSION = true ? "1.5.2" : "unknown";
+    var COMMIT = true ? "25b6250ef50cf6cd424616c9198e0317b46ca917" : "unknown";
     var _Player = /*#__PURE__*/ function() {
         function _Player2(config) {
             var _this = this;
@@ -9074,7 +9074,7 @@ var A2UIPlugin = function() {
         version: PLAYER_VERSION,
         commit: COMMIT
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/assets/text/transform.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/assets/text/transform.ts
     var textTransform = function(asset, options) {
         var text = asset.text;
         if (asset.text && SIMPLE_BINDING_REGEX.test(asset.text)) {
@@ -9111,7 +9111,7 @@ var A2UIPlugin = function() {
         ]);
         return AssetTransformPlugin;
     }();
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/assets/button/transform.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/assets/button/transform.ts
     var transform = function(button, options) {
         return _object_spread_props(_object_spread({}, button), {
             run: function run() {
@@ -9141,7 +9141,7 @@ var A2UIPlugin = function() {
         });
     };
     var buttonTransform = compose(transform, composeBefore(expPropTransform));
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/assets/text-field/transform.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/assets/text-field/transform.ts
     var textFieldTransform = function(asset, options) {
         var _options_validation, _options_validation1;
         var binding = asset.value;
@@ -9171,7 +9171,7 @@ var A2UIPlugin = function() {
             dataType: binding === void 0 ? void 0 : (_options_validation1 = options.validation) === null || _options_validation1 === void 0 ? void 0 : _options_validation1.type(binding)
         });
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/assets/check-box/transform.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/assets/check-box/transform.ts
     var checkBoxTransform = function(asset, options) {
         var binding = asset.value;
         return _object_spread_props(_object_spread({}, asset), {
@@ -9189,7 +9189,7 @@ var A2UIPlugin = function() {
             }
         });
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/assets/slider/transform.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/assets/slider/transform.ts
     var sliderTransform = function(asset, options) {
         var binding = asset.value;
         var _asset_minValue;
@@ -9210,7 +9210,7 @@ var A2UIPlugin = function() {
             }
         });
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/assets/date-time-input/transform.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/assets/date-time-input/transform.ts
     var dateTimeInputTransform = function(asset, options) {
         var binding = asset.value;
         var _options_data_model_get;
@@ -9229,7 +9229,7 @@ var A2UIPlugin = function() {
             }
         });
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/assets/choice-picker/transform.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/assets/choice-picker/transform.ts
     var choicePickerTransform = function(asset, options) {
         var binding = asset.selections;
         var raw = binding === void 0 ? [] : options.data.model.get(binding, {
@@ -9308,7 +9308,7 @@ var A2UIPlugin = function() {
             };
         }
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/expressions/format.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/expressions/format.ts
     var formatString = function(_ctx) {
         for(var _len = arguments.length, parts = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++){
             parts[_key - 1] = arguments[_key];
@@ -9358,12 +9358,12 @@ var A2UIPlugin = function() {
         var _options_category, _ref, _ref1;
         return (_ref1 = (_ref = (_options_category = options[category]) !== null && _options_category !== void 0 ? _options_category : options.other) !== null && _ref !== void 0 ? _ref : options.default) !== null && _ref1 !== void 0 ? _ref1 : "";
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/expressions/action.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/expressions/action.ts
     var openUrl = function(_ctx, url, target) {
         if (typeof window === "undefined" || !url) return;
         window.open(String(url), target !== null && target !== void 0 ? target : "_blank", "noopener,noreferrer");
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/expressions/logic.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/expressions/logic.ts
     var and = function(_ctx) {
         for(var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++){
             args[_key - 1] = arguments[_key];
@@ -9379,7 +9379,7 @@ var A2UIPlugin = function() {
     var not = function(_ctx, value) {
         return !value;
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/expressions/index.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/expressions/index.ts
     var a2uiExpressions = {
         required: required,
         regex: regex,
@@ -9396,7 +9396,7 @@ var A2UIPlugin = function() {
         or: or,
         not: not
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+meta-plugin@0.0.0/node_modules/@player-ui/meta-plugin/dist/index.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+meta-plugin@0.0.0/node_modules/@player-ui/meta-plugin/dist/index.mjs
     var MetaPlugin = /*#__PURE__*/ function() {
         function MetaPlugin() {
             var plugins = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : [];
@@ -9416,7 +9416,7 @@ var A2UIPlugin = function() {
         ]);
         return MetaPlugin;
     }();
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+async-node-plugin@0.0.0/node_modules/@player-ui/async-node-plugin/dist/index.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+async-node-plugin@0.0.0/node_modules/@player-ui/async-node-plugin/dist/index.mjs
     var import_queue_microtask3 = __toESM(require_queue_microtask(), 1);
     var ASYNC_ERROR_TYPE = "ASYNC-PLUGIN";
     var AsyncNodeError = /*#__PURE__*/ function(Error1) {
@@ -9922,14 +9922,14 @@ var A2UIPlugin = function() {
         ]);
         return AsyncNodePluginPlugin;
     }();
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/a2ui/types.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/a2ui/types.ts
     var A2UI_EVENT_CONTEXT_NAMESPACE = "agent.event.context";
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/a2ui/binding.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/a2ui/binding.ts
     var NUMERIC_SEGMENT = /^(0|[1-9]\d*)$/;
     var decodeSegment = function(segment) {
         return segment.replace(/~1/g, "/").replace(/~0/g, "~");
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/a2ui/dynamic.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/a2ui/dynamic.ts
     var isObject = function(v) {
         return (typeof v === "undefined" ? "undefined" : _type_of(v)) === "object" && v !== null && !Array.isArray(v);
     };
@@ -9996,7 +9996,7 @@ var A2UIPlugin = function() {
         }
         return JSON.stringify(value);
     }
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/a2ui/schema.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/a2ui/schema.ts
     var INPUT_BINDING_PROPS = {
         TextField: "text",
         CheckBox: "checked",
@@ -10012,7 +10012,7 @@ var A2UIPlugin = function() {
         numeric: "numeric"
     };
     var TYPE_PREFIX = "T_";
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/a2ui/adapter.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/a2ui/adapter.ts
     var STRUCTURAL_KEYS = /* @__PURE__ */ new Set([
         "id",
         "component",
@@ -10178,7 +10178,7 @@ var A2UIPlugin = function() {
         }
         return JSON.stringify(value);
     }
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/plugins/a2ui-content-plugin.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/plugins/a2ui-content-plugin.ts
     var A2UIContentPlugin = /*#__PURE__*/ function() {
         function A2UIContentPlugin() {
             _class_call_check(this, A2UIContentPlugin);
@@ -10197,7 +10197,7 @@ var A2UIPlugin = function() {
         ]);
         return A2UIContentPlugin;
     }();
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/plugins/a2ui-transform-plugin.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/plugins/a2ui-transform-plugin.ts
     var A2UITransformPlugin = /*#__PURE__*/ function() {
         function A2UITransformPlugin() {
             _class_call_check(this, A2UITransformPlugin);
@@ -10256,7 +10256,7 @@ var A2UIPlugin = function() {
         ]);
         return A2UITransformPlugin;
     }();
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+expression-plugin@0.0.0/node_modules/@player-ui/expression-plugin/dist/index.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+expression-plugin@0.0.0/node_modules/@player-ui/expression-plugin/dist/index.mjs
     var ExpressionPlugin = /*#__PURE__*/ function() {
         function ExpressionPlugin(expressionMap) {
             _class_call_check(this, ExpressionPlugin);
@@ -10278,7 +10278,7 @@ var A2UIPlugin = function() {
         ]);
         return ExpressionPlugin;
     }();
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/plugins/a2ui-expressions-plugin.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/plugins/a2ui-expressions-plugin.ts
     var A2UIExpressionsPlugin = /*#__PURE__*/ function() {
         function A2UIExpressionsPlugin() {
             _class_call_check(this, A2UIExpressionsPlugin);
@@ -10294,7 +10294,7 @@ var A2UIPlugin = function() {
         ]);
         return A2UIExpressionsPlugin;
     }();
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+types-provider-plugin@0.0.0/node_modules/@player-ui/types-provider-plugin/dist/index.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+types-provider-plugin@0.0.0/node_modules/@player-ui/types-provider-plugin/dist/index.mjs
     var TypesProviderPlugin = /*#__PURE__*/ function() {
         function TypesProviderPlugin(config) {
             _class_call_check(this, TypesProviderPlugin);
@@ -10330,7 +10330,7 @@ var A2UIPlugin = function() {
         ]);
         return TypesProviderPlugin;
     }();
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/plugins/a2ui-validation-plugin.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/plugins/a2ui-validation-plugin.ts
     var validators = {
         required: requiredValidator,
         regex: regexValidator,
@@ -10355,7 +10355,7 @@ var A2UIPlugin = function() {
         ]);
         return A2UIValidationPlugin;
     }();
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/a2ui/core/src/plugin.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/a2ui/core/src/plugin.ts
     var A2UIPlugin = /*#__PURE__*/ function() {
         function A2UIPlugin() {
             _class_call_check(this, A2UIPlugin);

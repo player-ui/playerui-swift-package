@@ -98,7 +98,7 @@ var Registry = function() {
             };
         };
     };
-    var dlv_es_default = // ../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/dlv@1.1.3/node_modules/dlv/dist/dlv.es.js
+    var dlv_es_default = // ../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/dlv@1.1.3/node_modules/dlv/dist/dlv.es.js
     function dlv_es_default(t, e, l, n, r) {
         for(e = e.split ? e.split(".") : e, n = 0; n < e.length; n++)t = t ? t[e[n]] : r;
         return t === r ? l : t;
@@ -134,7 +134,7 @@ var Registry = function() {
         matchFunction.count = pairs.size;
         return matchFunction;
     };
-    var createBasicMatcher = // ../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/core/partial-match-registry/src/index.ts
+    var createBasicMatcher = // ../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/core/partial-match-registry/src/index.ts
     function createBasicMatcher(seed) {
         var matcher = function(match) {
             return seed === match;
@@ -188,7 +188,7 @@ var Registry = function() {
             value: true
         }), mod);
     };
-    // ../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/core/partial-match-registry/src/index.ts
+    // ../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/core/partial-match-registry/src/index.ts
     var src_exports = {};
     __export(src_exports, {
         Registry: function() {
@@ -198,7 +198,7 @@ var Registry = function() {
             return createObjectMatcher;
         }
     });
-    // ../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/fast-sort@3.4.1/node_modules/fast-sort/dist/sort.mjs
+    // ../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/fast-sort@3.4.1/node_modules/fast-sort/dist/sort.mjs
     var castComparer = function castComparer(comparer) {
         return function(a, b, order) {
             return comparer(a, b, order) * order;
@@ -294,7 +294,7 @@ var Registry = function() {
         comparer: defaultComparer,
         inPlaceSorting: true
     });
-    // ../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/core/partial-match-registry/src/deep-partial-matcher.ts
+    // ../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/core/partial-match-registry/src/deep-partial-matcher.ts
     function traverseObj(object) {
         var path = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : [], pairs = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : /* @__PURE__ */ new Map();
         var _iteratorNormalCompletion = true, _didIteratorError = false, _iteratorError = undefined;

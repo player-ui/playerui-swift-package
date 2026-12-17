@@ -386,7 +386,7 @@ function _ts_generator(thisArg, body) {
     }
 }
 var ContextPlugin = function() {
-    var equalToOrIn = // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/tapable-ts@0.2.4/node_modules/tapable-ts/dist/hooks.mjs
+    var equalToOrIn = // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/tapable-ts@0.2.4/node_modules/tapable-ts/dist/hooks.mjs
     function equalToOrIn(value, check) {
         if (Array.isArray(check)) {
             return check.includes(value);
@@ -403,7 +403,7 @@ var ContextPlugin = function() {
         }
         return (_tap = tap).callback.apply(_tap, _to_consumable_array(args));
     };
-    var getContextPlugin = // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/utils.ts
+    var getContextPlugin = // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/utils.ts
     function getContextPlugin(player) {
         var existing = player.findPlugin(ContextPluginSymbol);
         var plugin = existing !== null && existing !== void 0 ? existing : new ContextPlugin();
@@ -420,7 +420,7 @@ var ContextPlugin = function() {
         }
         return plugin;
     };
-    var dlv_es_default = // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/dlv@1.1.3/node_modules/dlv/dist/dlv.es.js
+    var dlv_es_default = // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/dlv@1.1.3/node_modules/dlv/dist/dlv.es.js
     function dlv_es_default(t2, e, l, n, r) {
         for(e = e.split ? e.split(".") : e, n = 0; n < e.length; n++)t2 = t2 ? t2[e[n]] : r;
         return t2 === r ? l : t2;
@@ -1529,11 +1529,11 @@ var ContextPlugin = function() {
             evaluate: resolveOptions.evaluate
         }) : str;
     };
-    var isHandlerEntry = // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/handlers/isHandlerEntry.ts
+    var isHandlerEntry = // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/handlers/isHandlerEntry.ts
     function isHandlerEntry(value) {
         return (typeof value === "undefined" ? "undefined" : _type_of(value)) === "object" && value !== null && "id" in value && typeof value.id === "string" && "handler" in value && typeof value.handler === "function";
     };
-    var liftEntries = // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/handlers/liftEntries.ts
+    var liftEntries = // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/handlers/liftEntries.ts
     function liftEntries(value) {
         if (value === void 0) {
             return {
@@ -1555,7 +1555,7 @@ var ContextPlugin = function() {
             invalid: value.length - handlers.length
         };
     };
-    var liftHandlers = // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/handlers/liftHandlers.ts
+    var liftHandlers = // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/handlers/liftHandlers.ts
     function liftHandlers(entry) {
         var rest = _object_spread({}, entry);
         delete rest[DATA_HANDLERS_KEY];
@@ -1642,9 +1642,9 @@ var ContextPlugin = function() {
             value: true
         }), mod);
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/ts-nested-error@1.2.1/node_modules/ts-nested-error/build/nested-error.js
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/ts-nested-error@1.2.1/node_modules/ts-nested-error/build/nested-error.js
     var require_nested_error = __commonJS({
-        "../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/ts-nested-error@1.2.1/node_modules/ts-nested-error/build/nested-error.js": function(exports) {
+        "../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/ts-nested-error@1.2.1/node_modules/ts-nested-error/build/nested-error.js": function(exports) {
             "use strict";
             Object.defineProperty(exports, "__esModule", {
                 value: true
@@ -1746,9 +1746,9 @@ var ContextPlugin = function() {
             exports.toError = toError;
         }
     });
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/timm@1.7.1/node_modules/timm/lib/timm.js
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/timm@1.7.1/node_modules/timm/lib/timm.js
     var require_timm = __commonJS({
-        "../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/timm@1.7.1/node_modules/timm/lib/timm.js": function(exports) {
+        "../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/timm@1.7.1/node_modules/timm/lib/timm.js": function(exports) {
             "use strict";
             Object.defineProperty(exports, "__esModule", {
                 value: true
@@ -2036,9 +2036,9 @@ var ContextPlugin = function() {
             exports.default = _default;
         }
     });
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/p-defer@3.0.0/node_modules/p-defer/index.js
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/p-defer@3.0.0/node_modules/p-defer/index.js
     var require_p_defer = __commonJS({
-        "../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/p-defer@3.0.0/node_modules/p-defer/index.js": function(exports, module) {
+        "../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/p-defer@3.0.0/node_modules/p-defer/index.js": function(exports, module) {
             "use strict";
             var pDefer = function() {
                 var deferred2 = {};
@@ -2051,9 +2051,9 @@ var ContextPlugin = function() {
             module.exports = pDefer;
         }
     });
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/queue-microtask@1.2.3/node_modules/queue-microtask/index.js
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/queue-microtask@1.2.3/node_modules/queue-microtask/index.js
     var require_queue_microtask = __commonJS({
-        "../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/queue-microtask@1.2.3/node_modules/queue-microtask/index.js": function(exports, module) {
+        "../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/queue-microtask@1.2.3/node_modules/queue-microtask/index.js": function(exports, module) {
             "use strict";
             var promise;
             module.exports = typeof queueMicrotask === "function" ? queueMicrotask.bind(typeof window !== "undefined" ? window : global) : function(cb) {
@@ -2065,7 +2065,7 @@ var ContextPlugin = function() {
             };
         }
     });
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/index.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/index.ts
     var src_exports = {};
     __export(src_exports, {
         ACTION_HANDLERS_KEY: function() {
@@ -2489,7 +2489,7 @@ var ContextPlugin = function() {
         ]);
         return SyncWaterfallHook;
     }(Hook);
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/key.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/key.ts
     var KEY_NAMESPACE = "player-ui.context.";
     var defineContextKey = function(name, description) {
         return {
@@ -2505,7 +2505,7 @@ var ContextPlugin = function() {
         if (!k || !k.startsWith(KEY_NAMESPACE)) return void 0;
         return k.slice(KEY_NAMESPACE.length);
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/store.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/store.ts
     var deepFreezeEntry = function(entry) {
         Object.freeze(entry);
         return entry;
@@ -2896,7 +2896,7 @@ var ContextPlugin = function() {
         ]);
         return ContextStore;
     }();
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/history.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/history.ts
     var ContextHistory = /*#__PURE__*/ function() {
         function ContextHistory() {
             _class_call_check(this, ContextHistory);
@@ -2930,11 +2930,11 @@ var ContextPlugin = function() {
         ]);
         return ContextHistory;
     }();
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/symbols.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/symbols.ts
     var ContextPluginSymbol = Symbol.for("ContextPlugin");
     var AssetContextPluginSymbol = Symbol.for("AssetContextPlugin");
     var StateContextPluginSymbol = Symbol.for("StateContextPlugin");
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/plugin.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/plugin.ts
     var subscriptionCounter = 0;
     var _ContextPlugin = /*#__PURE__*/ function() {
         function _ContextPlugin() {
@@ -3344,13 +3344,13 @@ var ContextPlugin = function() {
         "FLOW",
         "END"
     ];
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/createGetDataAction.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/createGetDataAction.ts
     var createGetDataAction = function(dataController) {
         return function(binding, options) {
             return dataController.get(binding, options);
         };
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/toContextValidation.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/toContextValidation.ts
     var toContextValidation = function(validation) {
         return {
             severity: validation.severity,
@@ -3359,7 +3359,7 @@ var ContextPlugin = function() {
             blocking: validation.blocking
         };
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/createGetValidationAction.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/createGetValidationAction.ts
     var createGetValidationAction = function(validationController, parser) {
         return function(binding) {
             var _validationController_getValidationForBinding;
@@ -3370,7 +3370,7 @@ var ContextPlugin = function() {
             return all.map(toContextValidation);
         };
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/state-plugin.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/state-plugin.ts
     var flowIdContextKey = defineContextKey("player.flow.id", "Identifier of the running flow");
     var flowStateContextKey = defineContextKey("player.flow.state", "Name of the current FSM state in the running flow");
     var viewIdContextKey = defineContextKey("player.view.id", "Identifier of the currently-resolved view");
@@ -3570,7 +3570,7 @@ var ContextPlugin = function() {
     }();
     _StateContextPlugin.Symbol = StateContextPluginSymbol;
     var StateContextPlugin = _StateContextPlugin;
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/asset-descriptor.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/asset-descriptor.ts
     var defineAssetContext = function(descriptor) {
         return descriptor;
     };
@@ -3799,16 +3799,16 @@ var ContextPlugin = function() {
             reduce: options.reduce
         };
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+player@0.0.0/node_modules/@player-ui/player/dist/index.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+player@0.0.0/node_modules/@player-ui/player/dist/index.mjs
     var import_ts_nested_error = __toESM(require_nested_error(), 1);
     var import_ts_nested_error2 = __toESM(require_nested_error(), 1);
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+player@0.0.0/node_modules/@player-ui/player/dist/index.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+player@0.0.0/node_modules/@player-ui/player/dist/index.mjs
     var import_timm = __toESM(require_timm(), 1);
     var import_ts_nested_error3 = __toESM(require_nested_error(), 1);
     var import_timm2 = __toESM(require_timm(), 1);
     var import_timm3 = __toESM(require_timm(), 1);
     var import_timm4 = __toESM(require_timm(), 1);
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/dequal@2.0.3/node_modules/dequal/dist/index.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/dequal@2.0.3/node_modules/dequal/dist/index.mjs
     var has = Object.prototype.hasOwnProperty;
     function dequal(foo, bar) {
         var ctor, len, tmp;
@@ -3912,12 +3912,12 @@ var ContextPlugin = function() {
         }
         return foo !== foo && bar !== bar;
     }
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+player@0.0.0/node_modules/@player-ui/player/dist/index.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+player@0.0.0/node_modules/@player-ui/player/dist/index.mjs
     var import_timm5 = __toESM(require_timm(), 1);
     var import_p_defer = __toESM(require_p_defer(), 1);
     var import_timm6 = __toESM(require_timm(), 1);
     var import_queue_microtask = __toESM(require_queue_microtask(), 1);
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/fast-sort@3.4.1/node_modules/fast-sort/dist/sort.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/fast-sort@3.4.1/node_modules/fast-sort/dist/sort.mjs
     var castComparer = function castComparer(comparer) {
         return function(a, b, order) {
             return comparer(a, b, order) * order;
@@ -4013,7 +4013,7 @@ var ContextPlugin = function() {
         comparer: defaultComparer,
         inPlaceSorting: true
     });
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+partial-match-registry@0.0.0/node_modules/@player-ui/partial-match-registry/dist/index.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+partial-match-registry@0.0.0/node_modules/@player-ui/partial-match-registry/dist/index.mjs
     function traverseObj(object) {
         var path = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : [], pairs = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : /* @__PURE__ */ new Map();
         var _iteratorNormalCompletion = true, _didIteratorError = false, _iteratorError = undefined;
@@ -4165,7 +4165,7 @@ var ContextPlugin = function() {
         ]);
         return Registry;
     }();
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+player@0.0.0/node_modules/@player-ui/player/dist/index.mjs
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/node_modules/.aspect_rules_js/@player-ui+player@0.0.0/node_modules/@player-ui/player/dist/index.mjs
     var import_timm7 = __toESM(require_timm(), 1);
     var import_timm8 = __toESM(require_timm(), 1);
     var import_timm9 = __toESM(require_timm(), 1);
@@ -9371,8 +9371,8 @@ var ContextPlugin = function() {
         ref: Symbol("not-started"),
         status: "not-started"
     };
-    var PLAYER_VERSION = true ? "1.6.0" : "unknown";
-    var COMMIT = true ? "c8fb2ff233c5cadbcaa2a4611490b072a7131d90" : "unknown";
+    var PLAYER_VERSION = true ? "1.5.2" : "unknown";
+    var COMMIT = true ? "25b6250ef50cf6cd424616c9198e0317b46ca917" : "unknown";
     var _Player = /*#__PURE__*/ function() {
         function _Player2(config) {
             var _this = this;
@@ -9811,7 +9811,7 @@ var ContextPlugin = function() {
         version: PLAYER_VERSION,
         commit: COMMIT
     };
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/handlers/UnknownHandlerError.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/handlers/UnknownHandlerError.ts
     var UnknownHandlerError = /*#__PURE__*/ function(Error1) {
         _inherits(UnknownHandlerError, Error1);
         function UnknownHandlerError(id) {
@@ -9826,7 +9826,7 @@ var ContextPlugin = function() {
         }
         return UnknownHandlerError;
     }(_wrap_native_super(Error));
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/handlers/HandlerRegistry.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/handlers/HandlerRegistry.ts
     var HandlerRegistry = /*#__PURE__*/ function() {
         function HandlerRegistry() {
             _class_call_check(this, HandlerRegistry);
@@ -9932,13 +9932,13 @@ var ContextPlugin = function() {
         ]);
         return HandlerRegistry;
     }();
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/handlers/keys.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/handlers/keys.ts
     var callDataHandlerContextKey = defineContextKey("player.handlers.callData", "Call a data handler by id");
     var callActionHandlerContextKey = defineContextKey("player.handlers.callAction", "Call an action handler by id");
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/handlers/keywords.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/handlers/keywords.ts
     var DATA_HANDLERS_KEY = "$dataHandlers";
     var ACTION_HANDLERS_KEY = "$actionHandlers";
-    // ../../../../../../../../../../../execroot/_main/bazel-out/k8-fastbuild/bin/plugins/context/core/src/asset-plugin.ts
+    // ../../../../../../../../../../../execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/plugins/context/core/src/asset-plugin.ts
     var assetContextKey = function(id) {
         return defineContextKey("player.asset.".concat(id), "Context for asset ".concat(id));
     };
